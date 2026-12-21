@@ -5,7 +5,7 @@ import SmallWrapper from "../components/SmallWrapper";
 import NextStep from "../components/NextStep";
 import TabsContainer from "../containers/TabsContainer";
 import { goalsTabsData } from "../constants";
-import Head from "next/head";
+import Seo from "../components/Seo";
 import AboutUsCard from "../components/AboutCard";
 import Image from "next/image";
 
@@ -27,6 +27,7 @@ import WeddingPlan from "../components/WeddingPlan";
 import RetirementPlan from "../components/RetirementPlan";
 import EducationPlan from "../components/EducationPlan";
 import SavingsPlan from "../components/SavingsPlan";
+import { cta, plans } from "../constants/site";
 
 const GoalBasedInvesting = () => {
   const [activeTab, setActiveTab] = useState("one");
@@ -53,8 +54,8 @@ const GoalBasedInvesting = () => {
             viewButton={true}
             open={() => setIsOpenHome(!isOpenHome)}
             image={goalone}
-            title="Home Purchase Plan"
-            desc="The best time to invest in real estate is now. Own your ideal home with REKIT's home purchase plan which lets you spread out payment in interest-free instalments."
+            title={plans.home.title}
+            desc={plans.home.desc}
           />
         </>
       );
@@ -162,29 +163,7 @@ const GoalBasedInvesting = () => {
   };
   return (
     <div>
-      <Head>
-        <title>Goal Based Investment | Rekit Financial Advisors Limited</title>
-        <meta charset="UTF-8" />
-        <meta
-          name="description"
-          content="Goal Based Investment Rekit Financial An Investment advisory company that delivers complementary and personalized, solutions to individuals and corporate organizations."
-        />
-        <meta name="keywords" content="Investment, Finance, Advice" />
-        <meta property="og:site_name" content="Rekit" />
-        <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://www.rekitonline.com" />
-        <meta property="og:image" content="/rekit.png" />
-        <meta
-          property="og:description"
-          content="Goal Based Investment Rekit Financial An Investment advisory company that delivers complementary and personalized, solutions to individuals and corporate organizations."
-        />
-        <meta
-          property="og:title"
-          content="Goal Based Investment Rekit Financial Advisors Limited"
-        />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <link rel="icon" href="/favicon.ico" />
-      </Head>
+      <Seo page="goalBasedInvesting" />
       <AppLayout>
         <Banner
           image={bannerthree}
@@ -223,9 +202,8 @@ const GoalBasedInvesting = () => {
           </div>
         </SmallWrapper>
         <NextStep
-          title="Take the next step toward your personal and professional goals"
+          {...cta.nextStep}
           height="406px"
-          btnText="create a plan"
         />
       </AppLayout>
     </div>

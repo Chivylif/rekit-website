@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import NextStep from "../components/NextStep";
 import AppLayout from "../layouts/AppLayout";
-import Head from "next/head";
+import Seo from "../components/Seo";
 import SmallCardContainer from "../containers/SmallCardContainer";
 import TabsContainer from "../containers/TabsContainer";
 import { list } from "postcss";
@@ -18,6 +18,7 @@ import Button from "../components/Button";
 import Banner from "../components/Banner";
 import SmallWrapper from "../components/SmallWrapper";
 import { tabsData } from "../constants";
+import { company } from "../constants/site";
 
 const AboutUs = (props) => {
   const [activeTab, setActiveTab] = useState("one");
@@ -72,34 +73,12 @@ const AboutUs = (props) => {
   };
   return (
     <div>
-      <Head>
-        <title>About Us | Rekit Financial Advisors Limited</title>
-        <meta charset="UTF-8" />
-        <meta
-          name="description"
-          content="About Us Rekit Financial An Investment advisory company that delivers complementary and personalized, solutions to individuals and corporate organizations."
-        />
-        <meta name="keywords" content="Investment, Finance, Advice" />
-        <meta property="og:site_name" content="Rekit" />
-        <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://www.rekitonline.com" />
-        <meta property="og:image" content="/rekit.png" />
-        <meta
-          property="og:description"
-          content="About Us Rekit Financial An Investment advisory company that delivers complementary and personalized, solutions to individuals and corporate organizations."
-        />
-        <meta
-          property="og:title"
-          content="About Us | Rekit Financial Advisors Limited"
-        />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <link rel="icon" href="/favicon.ico" />
-      </Head>
+      <Seo page="aboutUs" />
       <AppLayout>
         <Banner
           image={aboutus}
           headline="About Us"
-          desc="An investment advisory company that delivers complementary and personalized, solutions to individuals and corporate organizations."
+          desc={company.tagline}
         />
 
         <SmallWrapper>

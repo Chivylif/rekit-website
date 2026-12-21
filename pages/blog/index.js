@@ -1,6 +1,6 @@
 import * as React from "react";
 import { useState, useEffect, useRef } from "react";
-import Head from "next/head";
+import Seo from "../../components/Seo";
 import { useRouter } from 'next/router';
 import AppLayout from "../../layouts/AppLayout";
 import Image from "next/image";
@@ -50,40 +50,7 @@ const BlogPV = () => {
   }, []);
   return (
     <div>
-      <Head>
-        <title>Rekit | REKIT Blog</title>
-        <meta
-          name="description"
-          content="Our Blog. This is the landing page where insightful posts are shared about money habits and investment opportunities from our in-house professionals."
-        />
-        <meta
-          name="keywords"
-          content="International reach, Personalised solutions, "
-        />
-        <link rel="icon" href="/favicon.ico" />
-
-        <title>REKIT Blog | Rekit Financial Advisors Limited</title>
-        <meta charset="UTF-8" />
-        <meta
-          name="description"
-          content="Our Blog. This is the landing page where insightful posts are shared about money habits and investment opportunities from our in-house professionals."
-        />
-        <meta name="keywords" content="Investment, Finance, Advice" />
-        <meta property="og:site_name" content="Rekit" />
-        <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://www.rekitonline.com" />
-        <meta property="og:image" content="/rekit.png" />
-        <meta
-          property="og:description"
-          content="Our Blog. This is the landing page where insightful posts are shared about money habits and investment opportunities from our in-house professionals."
-        />
-        <meta
-          property="og:title"
-          content="Blogs | Rekit Financial Advisors Limited"
-        />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <link rel="icon" href="/favicon.ico" />
-      </Head>
+      <Seo page="blog" />
       <AppLayout>
         <div className="flex-col justify-center content-center mx-50 lg:flex-col bg-white md:flex-col pb-10">
             <div className="lg:flex">

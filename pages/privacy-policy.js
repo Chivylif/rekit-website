@@ -1,9 +1,10 @@
-import Head from 'next/head'
+import Seo from "../components/Seo"
 import React from 'react'
 import SimpleBanner from '../components/SimpleBanner';
 import SmallWrapper from '../components/SmallWrapper';
 import AppLayout from "../layouts/AppLayout";
 import { Paragraph } from './legal-disclaimer';
+import { contact } from "../constants/site";
 
 const Heading = ({children}) => {
   return (
@@ -14,29 +15,7 @@ const Heading = ({children}) => {
 const PrivacyPolicy = () => {
   return (
     <div>
-      <Head>
-        <title>Privacy Policy | Rekit Financial Advisors Limited</title>
-        <meta charset="UTF-8" />
-        <meta name="description" content="Privacy Policy Rekit Financial An Investment advisory company that delivers complementary and personalized, solutions to individuals and corporate organizations." />
-        <meta name="keywords" content="Investment, Finance, Advice" />
-        <meta property="og:site_name" content="Rekit" />
-        <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://www.rekitonline.com" />
-        <meta property="og:image" content="/rekit.png" />
-        <meta property="og:description" content="Privacy Policy Rekit Financial An Investment advisory company that delivers complementary and personalized, solutions to individuals and corporate organizations." />
-        <meta property="og:title" content="Privacy Policy | Rekit Financial Advisors Limited" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <link rel="icon" href="/favicon.ico" />
-      </Head>
-      
-      <Head>
-        <title>Rekit | Privacy Policy</title>
-        <meta
-          name="description"
-          content="Privacy Policy Rekit Financial An Investment advisory company that delivers complementary and personalized, solutions to individuals and corporate organizations."
-        />
-        <link rel="icon" href="/favicon.ico" />
-      </Head>
+      <Seo page="privacyPolicy" />
       <AppLayout>
         <SimpleBanner title="Privacy Policy" />
 
@@ -347,7 +326,7 @@ We are statutory obligated to retain the data you provide us with in order to pr
                   </li>
                   <li>
                     <Heading>20.	Contact Us</Heading>
-                    <Paragraph>If you would like more information or you have any comments or questions on our Privacy Policy, please contact us at info@rekitadvisory.com</Paragraph>
+                    <Paragraph>If you would like more information or you have any comments or questions on our Privacy Policy, please contact us at {contact.email}</Paragraph>
                   </li>
             </ol>
 

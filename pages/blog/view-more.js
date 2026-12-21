@@ -1,6 +1,6 @@
 import * as React from "react";
 import { useState, useEffect } from "react";
-import Head from "next/head";
+import Seo from "../../components/Seo";
 import { useRouter } from 'next/router'
 import AppLayout from "../../layouts/AppLayout";
 import Image from "next/image";
@@ -28,40 +28,7 @@ const InvestmentInsights = () => {
 
   return (
     <div>
-      <Head>
-        <title>Rekit | REKIT Blog | REKIT BLOG</title>
-        <meta
-          name="description"
-          content="International reach of Specialist expertise in family wealth management, protection, personalised solutions for the preservation of family wealth"
-        />
-        <meta
-          name="keywords"
-          content="International reach, Personalised solutions, "
-        />
-        <link rel="icon" href="/favicon.ico" />
-
-        <title>REKIT Blog | Rekit Financial Advisors Limited</title>
-        <meta charset="UTF-8" />
-        <meta
-          name="description"
-          content="This is the blog page for Rekit Blog Preview Page"
-        />
-        <meta name="keywords" content="Investment, Finance, Advice" />
-        <meta property="og:site_name" content="Rekit" />
-        <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://www.rekitonline.com" />
-        <meta property="og:image" content="/rekit.png" />
-        <meta
-          property="og:description"
-          content="Insights Rekit Financial An Investment advisory company that delivers complementary and personalized, solutions to individuals and corporate organizations."
-        />
-        <meta
-          property="og:title"
-          content="Blog | Investment Insights | Rekit Financial Advisors Limited"
-        />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <link rel="icon" href="/favicon.ico" />
-      </Head>
+      <Seo page="blog" />
       <AppLayout>
         <div className="flex-col justify-center content-center mx-50 lg:flex-col bg-white md:flex-col pb-10">
         <h1 className="flex justify-center content-center pt-5 text-[#F08420] font-raleway font-bold text-[1.5rem] lg:mx-10 lg:text-[2.5rem] uppercase pb-3">

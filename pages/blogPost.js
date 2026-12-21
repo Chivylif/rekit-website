@@ -1,6 +1,6 @@
 import * as React from "react";
 import { useState, useEffect } from "react";
-import Head from "next/head";
+import Seo from "../components/Seo";
 import axios from "axios";
 import AppLayout from "../layouts/AppLayout";
 import Modal from "../components/Modal";
@@ -107,40 +107,7 @@ const BlogPost = () => {
 
   return (
     <div>
-      <Head>
-        <title>Rekit | BlogPosts</title>
-        <meta
-          name="description"
-          content="International reach of Specialist expertise in family wealth management, protection, personalised solutions for the preservation of family wealth"
-        />
-        <meta
-          name="keywords"
-          content="International reach, Personalised solutions, "
-        />
-        <link rel="icon" href="/favicon.ico" />
-
-        <title>BlogPosts | Rekit Financial Advisors Limited</title>
-        <meta charset="UTF-8" />
-        <meta
-          name="description"
-          content="Our Edge Members Rekit Financial An Investment advisory company that delivers complementary and personalized, solutions to individuals and corporate organizations."
-        />
-        <meta name="keywords" content="Investment, Finance, Advice" />
-        <meta property="og:site_name" content="Rekit" />
-        <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://www.rekitonline.com" />
-        <meta property="og:image" content="/rekit.png" />
-        <meta
-          property="og:description"
-          content="BlogPosts Rekit Financial An Investment advisory company that delivers complementary and personalized, solutions to individuals and corporate organizations."
-        />
-        <meta
-          property="og:title"
-          content="BlogPosts | Rekit Financial Advisors Limited"
-        />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <link rel="icon" href="/favicon.ico" />
-      </Head>
+      <Seo page="blogPost" />
       <AppLayout>
         {
           <Modal

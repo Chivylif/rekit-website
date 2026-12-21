@@ -11,6 +11,7 @@ import {
 } from "../../helpers";
 import { savingsPlanSchema } from "../../validations";
 import FormFeedback from "../FormFeedback";
+import { calculator } from "../../constants/site";
 
 const SavingsPlan = () => {
   const [result, setResult] = useState(null);
@@ -204,7 +205,7 @@ const SavingsPlan = () => {
               <>
                 <div className="mb-1">
                   <label htmlFor="expectedReturn" className="font-semibold">
-                    What is your Expected Rate of Return p.a %
+                    {calculator.expectedReturn}
                   </label>
                 </div>
                 <NumberFormat
@@ -257,7 +258,7 @@ const SavingsPlan = () => {
           className="my-3 text-white px-8 py-4 font-raleway font-semibold bg-[#EF962B]"
           type="submit"
         >
-          Total value of your wealth would be
+          {calculator.totalValue}
         </button>
       </form>
 

@@ -2,6 +2,7 @@ import { Row, Col, Typography, List } from "antd";
 import Link from "next/link";
 import React from "react";
 import RekitLogo, { RekitFooterLogo } from "../RekitLogo";
+import { company, contact } from "../../constants/site";
 
 const call = (
   <svg
@@ -33,15 +34,8 @@ const data = [
   // },
 ];
 const contactsdata = [
-  {
-    title: "info@rekitadvisory.com",
-  },
-  {
-    title: "07062106633",
-  },
-  {
-    title: "09011959063",
-  },
+  { title: contact.email },
+  ...contact.phones.map((phone) => ({ title: phone })),
 ];
 const quicklinksone = [
   {
@@ -161,10 +155,8 @@ const Footer = () => {
                 <List.Item.Meta
                   title={
                     <div className="w-[230px] text-[#0A0B0B]">
-                      REKIT Financial Advisors <br />
-                      Limited <br />
-                      Oceanview Apartments, 18, Hakeem Dickson Drive, Lekki,
-                      Lagos&quot;
+                      {company.legalName} <br />
+                      {contact.address}
                     </div>
                   }
                 />
@@ -184,11 +176,11 @@ const Footer = () => {
             renderItem={(item) => (
               <List.Item
                 className={`${
-                  item.title === "info@rekitadvisory.com" && "underline"
+                  item.title === contact.email && "underline"
                 } text-[#0A0B0B]`}
               >
                 <div className="flex items-center space-x-3">
-                  {item.title != "info@rekitadvisory.com" && <div>{call}</div>}
+                  {item.title != contact.email && <div>{call}</div>}
                   <div>{item.title}</div>
                 </div>
               </List.Item>

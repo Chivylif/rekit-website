@@ -1,9 +1,10 @@
-import Head from 'next/head'
+import Seo from "../components/Seo"
 import React from 'react'
 import SimpleBanner from '../components/SimpleBanner';
 import AppLayout from "../layouts/AppLayout";
 import SmallWrapper from '../components/SmallWrapper';
 import { Paragraph } from './legal-disclaimer';
+import { contact } from "../constants/site";
 
 const Heading = ({children}) => {
   return (
@@ -14,20 +15,7 @@ const Heading = ({children}) => {
 const TermsConditions = () => {
   return (
     <div>
-      <Head>
-        <title>Terms of Service | Rekit Financial Advisors Limited</title>
-        <meta charset="UTF-8" />
-        <meta name="description" content="Terms of Service Rekit Financial An Investment advisory company that delivers complementary and personalized, solutions to individuals and corporate organizations." />
-        <meta name="keywords" content="Investment, Finance, Advice" />
-        <meta property="og:site_name" content="Rekit" />
-        <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://www.rekitonline.com" />
-        <meta property="og:image" content="/rekit.png" />
-        <meta property="og:description" content="Terms of Service Rekit Financial An Investment advisory company that delivers complementary and personalized, solutions to individuals and corporate organizations." />
-        <meta property="og:title" content="Terms of Service | Rekit Financial Advisors Limited" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <link rel="icon" href="/favicon.ico" />
-      </Head>
+      <Seo page="termsOfService" />
       
       <AppLayout>
         <SimpleBanner title="terms of service " />
@@ -48,7 +36,7 @@ By accessing or using our Services, you agree to be bound by these Terms. If you
                 <Paragraph> <span className="font-bold">“Mobile Application”</span>	means any mobile application developed by REKIT.</Paragraph>
                 <Paragraph> <span className="font-bold">“Platform”</span>	means, collectively the Company’s website, mobile application and other related applications provided by REKIT.</Paragraph>
                 <Paragraph> <span className="font-bold">“Service(s)”</span>	means all products and services provided to you by REKIT and as described in clause 3 of these Terms.</Paragraph>
-                <Paragraph> <span className="font-bold">“Site”</span>	means the website for the services provided by REKIT which can be found at info@rekitadvisory.com. </Paragraph>
+                <Paragraph> <span className="font-bold">“Site”</span>	means the website for the services provided by REKIT which can be found at {contact.email}. </Paragraph>
                 <Paragraph> <span className="font-bold">“Terms”</span>	means these standard terms of service.</Paragraph>
                 <Paragraph> <span className="font-bold">“User”</span>	means persons, customers and visitors who access the Service.</Paragraph>
               </li>
@@ -286,8 +274,7 @@ but not limited to, our independent assessment or the receipt of claims or alleg
                       We may terminate or suspend our Service to you immediately, without prior notice or liability, for any reason whatsoever, including without limitation if you breach these Terms.
                       </Paragraph>
                       </li>
-                    <li><Paragraph>Upon termination, your right to use the Platform and our Service will immediately cease. If you wish to terminate your transaction, you may simply send an email to 
-          info@rekitadvisory.com.</Paragraph></li>
+                    <li><Paragraph>Upon termination, your right to use the Platform and our Service will immediately cease. If you wish to terminate your transaction, you may simply send an email to {contact.email}.</Paragraph></li>
                   </ol>
                 </li>
                 <li>
@@ -348,7 +335,7 @@ arbitrator in accordance with the Arbitration and Conciliation Act, Cap A18, Law
                 </li>
                 <li>
                   <Heading>19.	Feedback</Heading>
-                  <Paragraph>We welcome and encourage you to provide feedback, comments and suggestions for improvements to REKIT’s Platform or Services. You may submit your feedback by emailing us at info@rekitadvisory.com. Any feedback you submit to us will be considered non-confidential and non-proprietary to you. By submitting your feedback to us, you grant us a non-exclusive, worldwide, royalty-free, irrevocable, sub-licensable, perpetual license to use and publish those ideas and materials for any purpose, without compensation to you.</Paragraph>
+                  <Paragraph>We welcome and encourage you to provide feedback, comments and suggestions for improvements to REKIT’s Platform or Services. You may submit your feedback by emailing us at {contact.email}. Any feedback you submit to us will be considered non-confidential and non-proprietary to you. By submitting your feedback to us, you grant us a non-exclusive, worldwide, royalty-free, irrevocable, sub-licensable, perpetual license to use and publish those ideas and materials for any purpose, without compensation to you.</Paragraph>
                 </li>
                 <li>
                   <Heading>20.	Changes to Terms & Conditions</Heading>
@@ -356,7 +343,7 @@ arbitrator in accordance with the Arbitration and Conciliation Act, Cap A18, Law
                 </li>
                 <li>
                   <Heading>21.	Contact Us</Heading>
-                  <Paragraph>If you have any questions about these Terms, please contact us at info@rekitadvisory.com.If you have any questions about these Terms, please contact us at info@rekitadvisory.com.</Paragraph>
+                  <Paragraph>If you have any questions about these Terms, please contact us at {contact.email}.If you have any questions about these Terms, please contact us at {contact.email}.</Paragraph>
                 </li>
               </ol>
               </div>

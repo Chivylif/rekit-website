@@ -11,6 +11,7 @@ import {
   removeAndConvert,
   removeAndConvertSuffix,
 } from "../../helpers";
+import { calculator } from "../../constants/site";
 
 const HomePlan = () => {
   const [currency, setCurrency] = useState("NGN");
@@ -152,7 +153,7 @@ const HomePlan = () => {
         <div className="my-2">
           <div className="mb-1">
             <label htmlFor="openingInvestmentAmount" className="font-semibold">
-              How much can you contribute today ?
+              {calculator.contributeToday}
             </label>
           </div>
           <Controller
@@ -178,7 +179,7 @@ const HomePlan = () => {
               htmlFor="additionalInvestmentAmount"
               className="font-semibold"
             >
-              How much would you be able to contribute subsequently ?
+              {calculator.contributeSubsequently}
             </label>
           </div>
           <Controller
@@ -209,7 +210,7 @@ const HomePlan = () => {
                     htmlFor="expectedReturn"
                     className="font-semibold capitalize"
                   >
-                    What is your Expected Rate of Return p.a %
+                    {calculator.expectedReturn}
                   </label>
                 </div>
 
@@ -233,7 +234,7 @@ const HomePlan = () => {
               htmlFor="frequencyOfAdditionalInvestment"
               className="font-semibold"
             >
-              How frequently would you like to contribute ?
+              {calculator.contributeFrequency}
             </label>
           </div>
           <select
@@ -263,7 +264,7 @@ const HomePlan = () => {
           className="my-3 text-white px-8 py-4 font-raleway font-semibold bg-[#EF962B]"
           type="submit"
         >
-          Total value of your wealth would be
+          {calculator.totalValue}
         </button>
       </form>
       {result && (

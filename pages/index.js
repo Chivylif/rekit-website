@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import Head from "next/head";
+import Seo from "../components/Seo";
 import Image from "next/image";
 import Header from "../components/Header";
 import { Carousel, Row, Col, Space, Typography, Card } from "antd";
@@ -38,6 +38,7 @@ import { useRouter } from "next/router";
 import Link from "next/link";
 import { getTheAmountOfTimes } from "../helpers";
 import { SvgIcon } from "../components/SVG/SvgIcon";
+import { cta } from "../constants/site";
 
 const contentStyle = {
   // height: "543px",
@@ -144,107 +145,9 @@ export default function Home() {
  
   return (
     <div>
-      <Head>
-        <title>Rekit Financial Advisors Limited</title>
-        <meta charSet="UTF-8" />
-        <meta
-          name="description"
-          content="Rekit Financial Advisors An Investment advisory company that delivers complementary and personalized, solutions to individuals and corporate organizations."
-        />
-        <meta name="keywords" content="Investment, Finance, Advice" />
+      <Seo page="home">
         <meta name="google-siteverification" content="3ENe10NVQGctLCfN2hBiVwwpDyrRCFCjtkKo2XQHvz8" />
-        <meta property="og:site_name" content="Rekit" />
-        <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://www.rekitonline.com" />
-        <meta property="og:image" content="/rekit.png" />
-        <meta
-          property="og:description"
-          content="Rekit Financial An Investment advisory company that delivers complementary and personalized, solutions to individuals and corporate organizations."
-        />
-        <meta property="og:title" content="Rekit Financial Advisors Limited" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <link rel="icon" href="/favicon.ico" />
-
-        {/* <meta name="author" content="John Doe" /> */}
-        {/* Setting the Viewport */}
-        {/* Refresh document every 30 seconds: */}
-        {/* <meta http-equiv="refresh" content="30" /> */}
-
-        {/* <meta name="description" content="Rekit Web app Wealth Generator" />
-        <link rel="icon" href="/favicon.ico" />
-        
-        <meta property="og:title" content="Colby Fayock - A UX Designer &amp; Front-end Developer Blog" />
-        <meta property="og:type" content="website" />
-        <meta property="og:image" content="/static/website-social-card-44070c4a901df708aa1563ac4bbe595a.jpg" />
-        <meta property="og:url" content="https://www.colbyfayock.com" />
-
-        <meta property="og:site_name" content="Colby Fayock" />
-        <meta property="og:title" content="Anyone Can Map! Inspiration and an introduction to the world of mapping - Colby Fayock" />
-        <meta property="og:description" content="Chef Gusteau was a visionary who created food experiences for the world to enjoy. How can we take his lessons and apply them to the world of…" />
-        <meta property="og:url" content="https://www.colbyfayock.com/2020/03/anyone-can-map-inspiration-and-an-introduction-to-the-world-of-mapping/" />
-        <meta property="og:type" content="article" />
-        <meta property="article:publisher" content="https://www.colbyfayock.com" />
-        <meta property="article:section" content="Coding" />
-        <meta property="article:tag" content="Coding" />
-        <meta property="og:image" content="https://res.cloudinary.com/fay/image/upload/w_1280,h_640,c_fill,q_auto,f_auto/w_860,c_fit,co_rgb:232129,g_west,x_80,y_-60,l_text:Source%20Sans%20Pro_70_line_spacing_-10_semibold:Anyone%20Can%20Map!%20Inspiration%20and%20an%20introduction%20to%20the%20world%20of%20mapping/blog-social-card-1.1" />
-        <meta property="og:image:secure_url" content="https://res.cloudinary.com/fay/image/upload/w_1280,h_640,c_fill,q_auto,f_auto/w_860,c_fit,co_rgb:232129,g_west,x_80,y_-60,l_text:Source%20Sans%20Pro_70_line_spacing_-10_semibold:Anyone%20Can%20Map!%20Inspiration%20and%20an%20introduction%20to%20the%20world%20of%20mapping/blog-social-card-1.1" />
-        <meta property="og:image:width" content="1280" />
-        <meta property="og:image:height" content="640" />
-        <meta property="twitter:card" content="summary_large_image" />
-        <meta property="twitter:image" content="https://res.cloudinary.com/fay/image/upload/w_1280,h_640,c_fill,q_auto,f_auto/w_860,c_fit,co_rgb:232129,g_west,x_80,y_-60,l_text:Source%20Sans%20Pro_70_line_spacing_-10_semibold:Anyone%20Can%20Map!%20Inspiration%20and%20an%20introduction%20to%20the%20world%20of%20mapping/blog-social-card-1.1" />
-        <meta property="twitter:site" content="@colbyfayock" /> */}
-
-        {/* <link
-            rel="apple-touch-icon"
-            sizes="114x114"
-            href="assets/images/favicon/apple-icon-114x114.png"
-        />
-        <link
-            rel="apple-touch-icon"
-            sizes="120x120"
-            href="assets/images/favicon/apple-icon-120x120.png"
-        />
-        <link
-            rel="apple-touch-icon"
-            sizes="144x144"
-            href="assets/images/favicon/apple-icon-144x144.png"
-        />
-        <link
-            rel="apple-touch-icon"
-            sizes="152x152"
-            href="assets/images/favicon/apple-icon-152x152.png"
-        />
-        <link
-            rel="apple-touch-icon"
-            sizes="180x180"
-            href="assets/images/favicon/apple-icon-180x180.png"
-        />
-        <link
-            rel="icon"
-            type="image/png"
-            sizes="192x192"
-            href="assets/images/favicon/android-icon-192x192.png"
-        />
-        <link rel="shortcut icon" href="assets/images/favicon/android-icon-192x192.png" />
-        <link
-            rel="icon"
-            type="image/png"
-            sizes="32x32"
-            href="assets/images/favicon/favicon-32x32.png"
-        />
-        <link
-            rel="icon"
-            type="image/png"
-            sizes="96x96"
-            href="assets/images/favicon/favicon-96x96.png"
-        />
-        <link
-            rel="icon"
-            type="image/png"
-            sizes="16x16"
-            href={process.env.REACT_APP_SOFTLINK_FAVICON || 'assets/images/favicon/favicon-16x16.png'}
-        /> */}
-      </Head>
+      </Seo>
 
       <AppLayout>
 
@@ -432,8 +335,7 @@ export default function Home() {
         <ServiceWrapperContainer />
 
         <NextStep
-          title="Take the next step toward your personal and professional goals"
-          btnText="create a plan"
+          {...cta.nextStep}
           onClick={() => {}}
         />
       </AppLayout>

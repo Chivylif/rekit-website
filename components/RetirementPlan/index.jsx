@@ -13,6 +13,7 @@ import {
 } from "../../helpers";
 import NumberFormat from "react-number-format";
 import { parse } from "postcss";
+import { calculator } from "../../constants/site";
 
 const RetirementPlan = () => {
   const [result, setResult] = useState(null);
@@ -211,7 +212,7 @@ const RetirementPlan = () => {
                     htmlFor="expectedReturn"
                     className="font-semibold"
                   >
-                    What is your Expected Rate of Return p.a ? %
+                    {calculator.expectedReturn}
                   </label>
                 </div>
                 <NumberFormat
@@ -271,7 +272,7 @@ const RetirementPlan = () => {
                     htmlFor="openingInvestmentAmount"
                     className="font-semibold"
                   >
-                    How much can you contribute today ?
+                    {calculator.contributeToday}
                   </label>
                 </div>
                 <NumberFormat
@@ -301,7 +302,7 @@ const RetirementPlan = () => {
                     htmlFor="additionalInvestmentAmount"
                     className="font-semibold"
                   >
-                    How much would you be able to contribute subsequently ?
+                    {calculator.contributeSubsequently}
                   </label>
                 </div>
                 <NumberFormat
@@ -327,7 +328,7 @@ const RetirementPlan = () => {
         <div className="my-5">
           <div className="mb-2">
             <label htmlFor="" className="font-semibold">
-              How frequently would you like to contribute ?
+              {calculator.contributeFrequency}
             </label>
           </div>
           <select
@@ -354,7 +355,7 @@ const RetirementPlan = () => {
           className="my-3 text-white px-8 py-4 font-raleway font-semibold bg-[#EF962B]"
           type="submit"
         >
-          Total value of your wealth would be
+          {calculator.totalValue}
         </button>
       </form>
       {result && (

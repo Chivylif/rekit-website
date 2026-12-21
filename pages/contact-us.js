@@ -1,8 +1,7 @@
 import React from "react";
 import AppLayout from "../layouts/AppLayout";
 import Banner from "../components/Banner";
-import Head from "next/head";
-import NextStep from "../components/NextStep";
+import Seo from "../components/Seo";
 import SmallWrapper from "../components/SmallWrapper";
 import bannerfive from "../assets/images/bannerfive.png";
 import { Col, Row, Radio, Input } from "antd";
@@ -10,6 +9,8 @@ import Button from "../components/Button";
 import Modal from "../components/Modal";
 import Link from "next/link";
 import * as gtag from '../lib/gtag'
+import ContactDetails from "../components/ContactDetails";
+import { contact } from "../constants/site";
 
 const { TextArea } = Input;
 
@@ -78,25 +79,12 @@ const ContactUs = () => {
       </Modal>
         )
       }
-      <Head>
-        <title>Contact Us | Rekit Financial Advisors Limited</title>
-        <meta charset="UTF-8" />
-        <meta name="description" content="Contact Us Rekit Financial An Investment advisory company that delivers complementary and personalized, solutions to individuals and corporate organizations." />
-        <meta name="keywords" content="Investment, Finance, Advice" />
-        <meta property="og:site_name" content="Rekit" />
-        <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://www.rekitonline.com" />
-        <meta property="og:image" content="/rekit.png" />
-        <meta property="og:description" content="Contact Us Rekit Financial An Investment advisory company that delivers complementary and personalized, solutions to individuals and corporate organizations." />
-        <meta property="og:title" content="Contact Us | Rekit Financial Advisors Limited" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <link rel="icon" href="/favicon.ico" />
-      </Head>
+      <Seo page="contactUs" />
       <AppLayout>
         <Banner
           image={bannerfive}
           headline="REACH OUT TO US"
-          desc="One step closer to achieving your investment goals"
+          desc={contact.bannerText}
         />
         <SmallWrapper>
           <Row gutter={{ xs: 8, sm: 16, md: 24, lg: 96 }}>
@@ -161,52 +149,10 @@ const ContactUs = () => {
               </Row>
             </Col>
             <Col xs={24} sm={24} md={24} lg={8} className="mt-10 lg:mt-0">
-              <Row>
-                <Col span={24}>
-                  <div className="flex w-9/12 flex-col">
-                    <h2 className="font-bold font-raleway text-base uppercase">our location</h2>
-                    <address className="my-1">
-                      Oceanview Apartments, 18, Hakeem Dickson Drive, Lekki,
-                      Lagos.
-                    </address>
-                    <div className="font-bold font-inter text-base">09011959063</div>
-                    <div className="font-bold font-inter text-base">07062106633</div>
-                  </div>
-                </Col>
-                <Col span={24}>
-                  <div className="my-10">
-                  <h2 className="font-bold font-raleway text-base uppercase">CAREERS</h2>
-                  <a rel="noopener noreferrer" href="mailto: careers@rekitadvisory.com" className="underline">
-                    careers@rekitadvisory.com
-                  </a>
-                  </div>
-                </Col>
-              </Row>
-              <Row>
-                <Col>
-                  <h2 className="font-bold font-raleway text-base uppercase">SAY HELLO!</h2>
-                  <div className="py-1">
-                    REKIT Financial Advisors Limited (“REKIT”) is an investment
-                    advisory solutions company set up to deliver comprehensive
-                    and personalized financial consulting to our clients.
-                  </div>
-                  <a
-                    rel="noopener noreferrer"
-                    href="mailto:info@rekitadvisory.com"
-                    className="underline"
-                  >
-                    info@rekitadvisory.com
-                  </a>
-                </Col>
-              </Row>
+              <ContactDetails showAbout />
             </Col>
           </Row>
         </SmallWrapper>
-        {/* <NextStep
-          title="Take the next step toward your personal and professional goals"
-          height="406px"
-          btnText="create a plan"
-        /> */}
       </AppLayout>
     </div>
   );

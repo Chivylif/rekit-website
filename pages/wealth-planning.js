@@ -3,7 +3,7 @@ import Banner from "../components/Banner";
 import AppLayout from "../layouts/AppLayout";
 import bannertwo from "../assets/images/banner-2.png";
 import SmallWrapper from "../components/SmallWrapper";
-import Head from "next/head";
+import Seo from "../components/Seo";
 import NextStep from "../components/NextStep";
 import WealthTabsContainer from "../containers/WealthTabsContainer";
 import TabsContainer from "../containers/TabsContainer";
@@ -31,6 +31,7 @@ import WeddingPlan from "../components/WeddingPlan";
 import RetirementPlan from "../components/RetirementPlan";
 import EducationPlan from "../components/EducationPlan";
 import SavingsPlan from "../components/SavingsPlan";
+import { plans } from "../constants/site";
 
 const WealthPlanning = () => {
   const [activeTab, setActiveTab] = useState("one");
@@ -118,8 +119,8 @@ const WealthPlanning = () => {
             viewButton={true}
             open={() => setIsOpenHome(!isOpenHome)}
             image={goalone}
-            title="Home Purchase Plan"
-            desc="The best time to invest in real estate is now. Own your ideal home with REKIT's home purchase plan which lets you spread out payment in interest-free instalments."
+            title={plans.home.title}
+            desc={plans.home.desc}
           />
         </>
       );
@@ -227,29 +228,7 @@ const WealthPlanning = () => {
   };
   return (
     <div>
-      <Head>
-        <title>Wealth Planning | Rekit Financial Advisors Limited</title>
-        <meta charset="UTF-8" />
-        <meta
-          name="description"
-          content="Wealth Planning Rekit Financial An Investment advisory company that delivers complementary and personalized, solutions to individuals and corporate organizations."
-        />
-        <meta name="keywords" content="Investment, Finance, Advice" />
-        <meta property="og:site_name" content="Rekit" />
-        <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://www.rekitonline.com" />
-        <meta property="og:image" content="/rekit.png" />
-        <meta
-          property="og:description"
-          content="Wealth Planning Rekit Financial An Investment advisory company that delivers complementary and personalized, solutions to individuals and corporate organizations."
-        />
-        <meta
-          property="og:title"
-          content="Wealth Planning Rekit Financial Advisors Limited"
-        />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <link rel="icon" href="/favicon.ico" />
-      </Head>
+      <Seo page="wealthPlanning" />
       <AppLayout>
         <Banner
           image={wealthPlanning}

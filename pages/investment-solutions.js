@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import Head from "next/head";
+import Seo from "../components/Seo";
 import AppLayout from "../layouts/AppLayout";
 import Banner from "../components/Banner";
 import NextStep from "../components/NextStep";
@@ -14,6 +14,7 @@ import investthree from "../assets/images/invest-3.png"
 import investfour from "../assets/images/invest-4.png"
 import investtop from "../assets/images/invest-top.png"
 import Image from "next/image";
+import { cta } from "../constants/site";
 
 
 const InvestmentSolutions = () => {
@@ -55,20 +56,7 @@ const InvestmentSolutions = () => {
     };
   return (
     <div>
-      <Head>
-        <title>Investment Solutions | Rekit Financial Advisors Limited</title>
-        <meta charset="UTF-8" />
-        <meta name="description" content="Investment Solutions Rekit Financial An Investment advisory company that delivers complementary and personalized, solutions to individuals and corporate organizations." />
-        <meta name="keywords" content="Investment, Finance, Advice" />
-        <meta property="og:site_name" content="Rekit" />
-        <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://www.rekitonline.com" />
-        <meta property="og:image" content="/rekit.png" />
-        <meta property="og:description" content="Investment Solutions Rekit Financial An Investment advisory company that delivers complementary and personalized, solutions to individuals and corporate organizations." />
-        <meta property="og:title" content="Investment Solutions Rekit Financial Advisors Limited" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <link rel="icon" href="/favicon.ico" />
-      </Head>
+      <Seo page="investmentSolutions" />
       <AppLayout>
         <Banner
           image={bannerfour}
@@ -98,9 +86,8 @@ const InvestmentSolutions = () => {
           </div>
         </SmallWrapper>
         <NextStep
-          title="Talk to our team"
+          {...cta.talkToTeam}
           height="406px"
-          btnText="create a plan"
         />
       </AppLayout>
     </div>
