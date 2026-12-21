@@ -1,6 +1,6 @@
 import * as React from "react";
 import { useState, useEffect, useRef } from "react";
-import Head from "next/head";
+import Seo from "../components/Seo";
 import Modal from "../components/Modal";
 import Button from "../components/Button";
 import axios from "axios";
@@ -44,40 +44,7 @@ const ComingSoon = () => {
   };
   return (
     <div>
-      <Head>
-        <title>Rekit | Coming Soon</title>
-        <meta
-          name="description"
-          content="Coming Soon Page - Portal to WebApp"
-        />
-        <meta
-          name="keywords"
-          content="International reach, Personalised solutions, "
-        />
-        <link rel="icon" href="/favicon.ico" />
-
-        <title>Coming Soon | Rekit Financial Advisors Limited</title>
-        <meta charset="UTF-8" />
-        <meta
-          name="description"
-          content="Coming Soon Page - Portal to WebApp"
-        />
-        <meta name="keywords" content="Investment, Finance, Advice" />
-        <meta property="og:site_name" content="Rekit" />
-        <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://www.rekitonline.com" />
-        <meta property="og:image" content="/rekit.png" />
-        <meta
-          property="og:description"
-          content="Coming Soon Rekit Financial An Investment advisory company that delivers complementary and personalized, solutions to individuals and corporate organizations."
-        />
-        <meta
-          property="og:title"
-          content="Coming Soon | Rekit Financial Advisors Limited"
-        />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <link rel="icon" href="/favicon.ico" />
-      </Head>
+      <Seo page="comingSoon" />
 
       <AppLayout>
       {

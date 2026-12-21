@@ -1,4 +1,4 @@
-import Head from 'next/head'
+import Seo from "../components/Seo"
 import React from 'react'
 import SimpleBanner from '../components/SimpleBanner';
 import SmallWrapper from '../components/SmallWrapper';
@@ -25,14 +25,7 @@ const LegalDisclaimer = () => {
   return (
     <div>
       
-      <Head>
-        <title>Rekit | Legal Disclaimer</title>
-        <meta
-          name="description"
-          content="Rekit Web app Wealth Generator Legal Disclaimer Page"
-        />
-        <link rel="icon" href="/favicon.ico" />
-      </Head>
+      <Seo page="legalDisclaimer" />
       <AppLayout>
         <SimpleBanner title="LEGAL DISCLAIMER" />
         <SmallWrapper>

@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import Head from "next/head";
+import Seo from "../components/Seo";
 import AppLayout from "../layouts/AppLayout";
 import Banner from "../components/Banner";
 import bannersix from "../assets/images/bannersix.png";
@@ -8,6 +8,7 @@ import SmallWrapper from "../components/SmallWrapper";
 import BoardCardContainer from "../containers/BoardCardContainer";
 import BoardDetails from "../components/BoardDetails";
 import { boardData } from "../constants";
+import { company, cta } from "../constants/site";
 
 
 
@@ -82,26 +83,13 @@ const OurBoard = () => {
   
   return (
     <div>
-      <Head>
-        <title>Our Board | Rekit Financial Advisors Limited</title>
-        <meta charset="UTF-8" />
-        <meta name="description" content="Our Board Members Rekit Financial An Investment advisory company that delivers complementary and personalized, solutions to individuals and corporate organizations." />
-        <meta name="keywords" content="Investment, Finance, Advice" />
-        <meta property="og:site_name" content="Rekit" />
-        <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://www.rekitonline.com" />
-        <meta property="og:image" content="/rekit.png" />
-        <meta property="og:description" content="Our Board Rekit Financial An Investment advisory company that delivers complementary and personalized, solutions to individuals and corporate organizations." />
-        <meta property="og:title" content="Our Board Members | Rekit Financial Advisors Limited" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <link rel="icon" href="/favicon.ico" />
-      </Head>
+      <Seo page="ourBoard" />
 
       <AppLayout>
         <Banner
           image={bannersix}
           headline="Our Board"
-          desc="Our employees have a combined industry experience of 100 years."
+          desc={company.experience}
         />
         <SmallWrapper>
           <div className="grid sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-x-5 pb-16">
@@ -112,9 +100,8 @@ const OurBoard = () => {
           </div>
         </SmallWrapper>
         <NextStep
-          btnText="create a plan"
+          {...cta.talkToTeam}
           height="323px"
-          title="Talk to our team"
         />
       </AppLayout>
     </div>
